@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Фотографии</h1>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+        Загрузить фото
+    </button>
+</div>
+
+<div class="row">
+    {% for photo in photos %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ photo.title }}</h5>
+                {% if photo.description %}
+                <p class="card-text">{{ photo.description }}</p>
+                {% endif %}
+                <p class="text-muted">
+                    Размер: {{ photo.width }}x{{ photo.height }}<br>
+                    Размер файла: {{ (photo.file_size / 1024) | round(2) }} KB<br>
+                    Загружено: {{ photo.created_at.strftime('%Y-%m-%d %H:%M') }}
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-outline-primary">Просмотр</button>
+                    <button class="btn btn-sm btn-outline-secondary">Редактировать</button>
+                    <button class="btn btn-sm btn-outline-danger">Удалить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Upload Modal -->
+<div class="modal fade" id="uploadModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Загрузить фото</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="/upload/" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <input type="hidden" name="media_type" value="photo">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Название</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Описание</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Файл</label>
+                        <input type="file" class="form-control" id="file" name="file" accept="image/*" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Загрузить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

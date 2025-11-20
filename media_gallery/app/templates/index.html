@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Добро пожаловать в Медиагалерею!</h1>
+        <p class="lead">Управляйте вашими медиафайлами, книгами, документами и рецензиями в одном месте.</p>
+        
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Фотографии</h5>
+                        <p class="card-text">Загружайте и управляйте вашими фотографиями.</p>
+                        <a href="/photos" class="btn btn-primary">Перейти к фотографиям</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Видео</h5>
+                        <p class="card-text">Добавляйте и просматривайте видеофайлы.</p>
+                        <a href="/videos" class="btn btn-primary">Перейти к видео</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Книги</h5>
+                        <p class="card-text">Библиотека электронных книг и документов.</p>
+                        <a href="/books" class="btn btn-primary">Перейти к книгам</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Документы</h5>
+                        <p class="card-text">Личные документы и файлы.</p>
+                        <a href="/documents" class="btn btn-primary">Перейти к документам</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Персонажи</h5>
+                        <p class="card-text">Создавайте и связывайте персонажей с медиа.</p>
+                        <a href="/characters" class="btn btn-primary">Перейти к персонажам</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Рецензии</h5>
+                        <p class="card-text">Оставляйте отзывы и оценки.</p>
+                        <a href="/reviews" class="btn btn-primary">Перейти к рецензиям</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

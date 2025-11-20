@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Фотогалерея - Медиагалерея{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>📷 Фотогалерея</h1>
+    <span class="badge bg-primary">Всего: {{ photos|length }}</span>
+</div>
+
+<div class="row">
+    {% for photo in photos %}
+    <div class="col-md-4">
+        <div class="card media-card">
+            <div class="card-body">
+                <h5 class="card-title">{{ photo.title }}</h5>
+                {% if photo.description %}
+                <p class="card-text">{{ photo.description[:100] }}{% if photo.description|length > 100 %}...{% endif %}</p>
+                {% endif %}
+                
+                <div class="photo-info">
+                    <small class="text-muted">
+                        📏 {{ photo.width }}x{{ photo.height }}px<br>
+                        💾 {{ (photo.file_size / 1024 / 1024)|round(2) }} MB<br>
+                        📅 {{ photo.created_at.strftime('%d.%m.%Y %H:%M') }}
+                    </small>
+                </div>
+                
+                <div class="mt-2">
+                    <span class="badge bg-info">{{ photo.file_type }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            📷 Фотографии еще не добавлены. Используйте API для загрузки.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

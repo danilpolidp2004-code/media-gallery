@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Книги</h1>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+        Добавить книгу
+    </button>
+</div>
+
+<div class="row">
+    {% for book in books %}
+    <div class="col-md-4 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ book.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ book.author }}</h6>
+                {% if book.description %}
+                <p class="card-text">{{ book.description }}</p>
+                {% endif %}
+                <p class="text-muted">
+                    Формат: {{ book.file_format }}<br>
+                    {% if book.page_count %}
+                    Страниц: {{ book.page_count }}<br>
+                    {% endif %}
+                    Размер файла: {{ "%.2f"|format(book.file_size / 1024) }} KB<br>
+                    Добавлено: {{ book.created_at.strftime('%Y-%m-%d %H:%M') }}
+                </p>
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-outline-primary">Читать</button>
+                    <button class="btn btn-sm btn-outline-secondary">Редактировать</button>
+                    <button class="btn btn-sm btn-outline-danger">Удалить</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Upload Modal -->
+<div class="modal fade" id="uploadModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Добавить книгу</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="/upload/" method="post" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <input type="hidden" name="media_type" value="book">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Название книги</label>
+                        <input type="text" class="form-control" id="title" name="title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="author" class="form-label">Автор</label>
+                        <input type="text" class="form-control" id="author" name="author" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Описание</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="page_count" class="form-label">Количество страниц (опционально)</label>
+                        <input type="number" class="form-control" id="page_count" name="page_count">
+                    </div>
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Файл книги</label>
+                        <input type="file" class="form-control" id="file" name="file" accept=".pdf,.epub,.doc,.docx" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

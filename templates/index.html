@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Медиагалерея{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 text-center mb-5">
+        <h1>🎬 Добро пожаловать в Медиагалерею!</h1>
+        <p class="lead">Управляйте вашими медиафайлами, книгами и рецензиями</p>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-3">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3>{{ stats.total_photos }}</h3>
+                <p>📷 Фотографий</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3>{{ stats.total_videos }}</h3>
+                <p>🎥 Видео</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3>{{ stats.total_books }}</h3>
+                <p>📚 Книг</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stats-card">
+            <div class="card-body text-center">
+                <h3>{{ stats.total_reviews }}</h3>
+                <p>⭐ Рецензий</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">📷 Фотогалерея</h5>
+                <p class="card-text">Просматривайте и управляйте фотографиями с метаданными и рецензиями.</p>
+                <a href="/web/photos" class="btn btn-primary">Перейти к фото</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">🎥 Видеотека</h5>
+                <p class="card-text">Ваша коллекция видеофайлов с информацией о длительности и разрешении.</p>
+                <a href="/web/videos" class="btn btn-primary">Перейти к видео</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">📚 Библиотека</h5>
+                <p class="card-text">Коллекция книг и документов с авторами и рецензиями.</p>
+                <a href="/web/books" class="btn btn-primary">Перейти к книгам</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">🚀 Быстрые ссылки</h5>
+                <div class="btn-group">
+                    <a href="/docs" class="btn btn-outline-secondary">API Документация</a>
+                    <a href="/redoc" class="btn btn-outline-secondary">ReDoc</a>
+                    <a href="/api/v1/statistics/" class="btn btn-outline-secondary">Статистика JSON</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

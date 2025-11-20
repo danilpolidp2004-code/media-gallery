@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Видеотека - Медиагалерея{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>🎥 Видеотека</h1>
+    <span class="badge bg-primary">Всего: {{ videos|length }}</span>
+</div>
+
+<div class="row">
+    {% for video in videos %}
+    <div class="col-md-6">
+        <div class="card media-card">
+            <div class="card-body">
+                <h5 class="card-title">{{ video.title }}</h5>
+                {% if video.description %}
+                <p class="card-text">{{ video.description[:150] }}{% if video.description|length > 150 %}...{% endif %}</p>
+                {% endif %}
+                
+                <div class="video-info">
+                    <small class="text-muted">
+                        🎬 {{ (video.duration / 60)|round(1) }} минут<br>
+                        📺 {{ video.width }}x{{ video.height }}<br>
+                        💾 {{ (video.file_size / 1024 / 1024)|round(2) }} MB<br>
+                        📅 {{ video.created_at.strftime('%d.%m.%Y %H:%M') }}
+                    </small>
+                </div>
+                
+                <div class="mt-2">
+                    <span class="badge bg-success">{{ video.file_type }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            🎥 Видео еще не добавлены. Используйте API для загрузки.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
